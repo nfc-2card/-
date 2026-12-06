@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#efe5d5">
+    <title>مكياف | MEKYAF</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #efe5d5;
+            --primary-color: #4a2c11;
+            --accent-color: #d4af37;
+            --card-bg: #faf7f2;
+            --text-color: #3e2712;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: radial-gradient(circle, #f9f5ee 0%, #efe5d5 100%);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* الهيدر العالي الجودة */
+        header {
+            background: linear-gradient(135deg, #4a2c11 0%, #291505 100%);
+            padding: 24px 16px;
+            text-align: center;
+            position: relative;
+            color: #fff;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #d4af37, #f3e5ab, #d4af37);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #efe5d5;
+        }
+
+        header span {
+            font-size: 14px;
+            display: block;
+            color: var(--accent-color);
+            margin-top: 4px;
+            font-weight: 400;
+        }
+
+        /* المحتوى الرئيسي */
+        .content {
+            padding: 20px;
+        }
+
+        /* قسم خيار منك لنا الجديد */
+        .personalized-section {
+            background: linear-gradient(180deg, #ffffff 0%, #fbf9f5 100%);
+            border: 2px solid #eadeca;
+            border-radius: 18px;
+            padding: 20px;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(74, 44, 17, 0.03);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::before {
+            content: "✦";
+            color: var(--accent-color);
+            font-size: 20px;
+        }
+
+        /* شبكة الخيارات */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .option-card {
+            background-color: var(--card-bg);
+            border: 1px solid #ebd9c2;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .option-card:hover, .option-card.active {
+            border-color: var(--primary-color);
+            background-color: #f7edd9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(74, 44, 17, 0.08);
+        }
+
+        .option-image {
+            width: 100%;
+            height: 90px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .option-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin: 6px 0;
+            color: var(--primary-color);
+        }
+
+        .option-badge {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #fff;
+            font-size: 9px;
+            padding: 2px 6px;
+            border-radius: 20px;
+            margin-top: 4px;
+        }
+
+        .selection-indicator {
+            width: 16px;
+            height: 16px;
+            border: 2px solid #bda893;
+            border-radius: 50%;
+            margin: 8px auto 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .option-card.active .selection-indicator {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+        }
+
+        .option-card.active .selection-indicator::after {
+            content: "";
+            width: 6px;
+            height: 6px;
+            background: #fff;
+            border-radius: 50%;
+        }
+
+        /* زر التأكيد */
+        .action-btn {
+            background: linear-gradient(135deg, #4a2c11 0%, #291505 100%);
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            transition: all 0.2s ease;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>مـكـيـاف</h1>
+            <span>MEKYAF</span>
+        </header>
+
+        <div class="content">
+            <div class="personalized-section">
+                <div class="section-title">محتوى خيار منك لنا</div>
+                
+                <div class="options-grid">
+                    <!-- الخيار الأول -->
+                    <div class="option-card active">
+                        <div class="option-image" style="background-image: url('https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&q=80&w=200');"></div>
+                        <div class="option-title">خلطتك المفضلة</div>
+                        <span class="option-badge">الأكثر طلباً</span>
+                        <div class="selection-indicator"></div>
+                    </div>
+
+                    <!-- الخيار الثاني -->
+                    <div class="option-card">
+                        <div class="option-image" style="background-image: url('https://images.unsplash.com/photo-1549462980-6a6c3d2937a0?auto=format&fit=crop&q=80&w=200');"></div>
+                        <div class="option-title">هدية خاصة</div>
+                        <span class="option-badge">جديد</span>
+                        <div class="selection-indicator"></div>
+                    </div>
+
+                    <!-- الخيار الثالث -->
+                    <div class="option-card">
+                        <div class="option-image" style="background-image: url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&q=80&w=200');"></div>
+                        <div class="option-title">مجموعة السفر اليومية</div>
+                        <span class="option-badge">عرض حصري</span>
+                        <div class="selection-indicator"></div>
+                    </div>
+
+                    <!-- الخيار الرابع -->
+                    <div class="option-card">
+                        <div class="option-image" style="background-image: url('https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&q=80&w=200');"></div>
+                        <div class="option-title">لمستك الشخصية</div>
+                        <span class="option-badge">تخصيص كامل</span>
+                        <div class="selection-indicator"></div>
+                    </div>
+                </div>
+
+                <button class="action-btn">تأكيد واختيار</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // كود بسيط لتسهيل التنقل والتحديد بين الخيارات
+        document.querySelectorAll('.option-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.option-card').forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
