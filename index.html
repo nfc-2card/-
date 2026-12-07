@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مِكْيَاف | MEKYAF</title>
+    <!-- خطوط عربية وإنجليزية فاخرة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- مكتبة الأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --mekyaf-terracotta: #8C3B2B;
+            --mekyaf-dark-ink: #1C120E;
+            --mekyaf-cream: #FAF6F0;
+            --glass-card: rgba(28, 18, 14, 0.56);
+            --glass-card-hover: rgba(140, 59, 43, 0.82);
+            --glass-border: rgba(255, 255, 255, 0.42);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+            color: #FFFFFF;
+        }
+
+        /* صورة اليد والكوب في الخلفية بوضوح ودقة عالية */
+        .bg-photo {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-image: url('bg-cup.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+        }
+
+        /* تدرج شفاف ناعم جداً فقط لإبراز النصوص مع إبقاء الصورة مشرقة وواضحة */
+        .bg-light-vignette {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(
+                circle at center,
+                rgba(255, 250, 244, 0.05) 0%,
+                rgba(28, 18, 14, 0.28) 65%,
+                rgba(20, 12, 9, 0.52) 100%
+            );
+        }
+
+        .container {
+            width: 100%;
+            max-width: 470px;
+            min-height: 100vh;
+            padding: 55px 22px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            z-index: 1;
+        }
+
+        /* =========================================
+           الهوية العلوية ولمسات الفخامة في الفراغ
+        ========================================= */
+        .hero-brand {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 10px;
+            animation: fadeDown 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* زخرفة قوس نحاسي/ذهبي خفيف خلف الشعار يعطي فخامة للمساحة الفارغة */
+        .crest-frame {
+            position: relative;
+            padding: 22px 42px;
+            border-radius: 120px 120px 24px 24px;
+            background: rgba(250, 246, 240, 0.78);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 18px 40px rgba(28, 18, 14, 0.18);
+            margin-bottom: 18px;
+        }
+
+        .crest-frame::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border-radius: 114px 114px 18px 18px;
+            border: 1px solid rgba(140, 59, 43, 0.28);
+            pointer-events: none;
+        }
+
+        .crest-crown {
+            font-size: 0.72rem;
+            letter-spacing: 4px;
+            color: var(--mekyaf-terracotta);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            margin-bottom: 4px;
+            opacity: 0.85;
+        }
+
+        .brand-ar {
+            font-size: 2.75rem;
+            font-weight: 900;
+            color: var(--mekyaf-terracotta);
+            line-height: 1.05;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-en {
+            font-family: 'Cinzel', serif;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #1A120F;
+            letter-spacing: 6px;
+            margin-top: 4px;
+            padding-left: 6px; /* لموازنة تباعد الحروف */
+        }
+
+        .ornament-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        .ornament-line span {
+            width: 42px;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+        }
+
+        .ornament-diamond {
+            width: 7px;
+            height: 7px;
+            background: var(--mekyaf-terracotta);
+            border: 1.5px solid #FFFFFF;
+            transform: rotate(45deg);
+        }
+
+        .tagline {
+            margin-top: 10px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+        }
+
+        /* =========================================
+           الأزرار المستطيلة فوق صورة اليد والكوب
+        ========================================= */
+        .links-wrapper {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: auto;
+            padding-top: 35px;
+            animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s backwards;
+        }
+
+        .link-card {
+            width: 100%;
+            min-height: 66px;
+            padding: 12px 22px;
+            background: var(--glass-card);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1.3px solid var(--glass-border);
+            border-radius: 16px;
+            color: #FFFFFF;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+        }
+
+        .link-card:hover {
+            background: var(--glass-card-hover);
+            border-color: #FFFFFF;
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+        }
+
+        .link-card:active {
+            transform: scale(0.98);
+        }
+
+        .card-icon {
+            width: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #FAF6F0;
+        }
+
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+        }
+
+        .card-title {
+            font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            color: #FFFFFF;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+        }
+
+        .card-subtitle {
+            font-size: 0.78rem;
+            color: #F3E9DF;
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 600;
+        }
+
+        .card-dots {
+            width: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 0.95rem;
+        }
+
+        /* =========================================
+           نافذة "منك لنا" (8 تعليقات)
+        ========================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 10, 8, 0.75);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 18px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .reviews-modal {
+            background: #FFFFFF;
+            color: #1A1A1A;
+            width: 100%;
+            max-width: 430px;
+            max-height: 86vh;
+            border-radius: 26px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.48);
+            transform: translateY(30px) scale(0.96);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+        }
+
+        .modal-backdrop.active .reviews-modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-header {
+            padding: 20px 20px 14px;
+            text-align: center;
+            border-bottom: 1px solid #F0F0F0;
+            background: #FFFFFF;
+        }
+
+        .modal-header h2 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #111;
+            margin-bottom: 2px;
+        }
+
+        .modal-header .g-badge {
+            font-size: 0.82rem;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+
+        .rating-summary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .stars {
+            color: #FABB05;
+            font-size: 0.88rem;
+            letter-spacing: 1px;
+        }
+
+        .rating-score {
+            color: #E09F00;
+        }
+
+        .reviews-count {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .reviews-list {
+            padding: 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            padding-bottom: 85px;
+        }
+
+        .reviews-list::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .reviews-list::-webkit-scrollbar-thumb {
+            background: #D4D4D4;
+            border-radius: 10px;
+        }
+
+        .review-item {
+            background: #F4F4F5;
+            border-radius: 18px;
+            padding: 15px 16px;
+            text-align: right;
+        }
+
+        .review-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--mekyaf-terracotta);
+            color: #FFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .reviewer-meta h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #111;
+            line-height: 1.2;
+        }
+
+        .reviewer-meta span {
+            font-size: 0.74rem;
+            color: #71717A;
+        }
+
+        .review-text {
+            font-size: 0.86rem;
+            line-height: 1.65;
+            color: #27272A;
+            margin-bottom: 9px;
+        }
+
+        .view-on-google {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.78rem;
+            color: #52525B;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .view-on-google:hover {
+            color: #000;
+        }
+
+        .modal-floating-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 14px 18px;
+            background: linear-gradient(to top, rgba(255,255,255,1) 68%, rgba(255,255,255,0));
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            direction: ltr;
+        }
+
+        .btn-all-reviews {
+            background: #0F0F0F;
+            color: #FFFFFF;
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-all-reviews:hover {
+            background: #27272A;
+            transform: scale(1.03);
+        }
+
+        .footer-circle-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .circle-action-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 1px solid #E4E4E7;
+            color: #18181B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            transition: all 0.2s;
+        }
+
+        .circle-action-btn:hover {
+            background: #F4F4F5;
+            transform: scale(1.05);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #1A1412;
+            color: #FAF6F0;
+            padding: 10px 22px;
+            border-radius: 99px;
+            font-size: 0.85rem;
+            border: 1px solid var(--mekyaf-terracotta);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 200;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- خلفية اليد والكوب -->
+    <div class="bg-photo"></div>
+    <div class="bg-light-vignette"></div>
+
+    <main class="container">
+        
+        <!-- الهوية العلوية بلمسات زخرفية راقية -->
+        <header class="hero-brand">
+            <div class="crest-frame">
+                <div class="crest-crown">EST. TAIF</div>
+                <div class="brand-ar">مِكْيَاف</div>
+                <div class="brand-en">MEKYAF</div>
+            </div>
+            <div class="ornament-line">
+                <span></span>
+                <div class="ornament-diamond"></div>
+                <span></span>
+            </div>
+            <p class="tagline">حيث تلتقي القهوة المختصة بأصالة الضيافة</p>
+        </header>
+
+        <!-- الأزرار المستطيلة الثلاثة -->
+        <div class="links-wrapper">
+            
+            <!-- زر الموقع LOCATION -->
+            <a href="https://maps.app.goo.gl/6KPr7GbtHYxu6UoQ9" target="_blank" rel="noopener" class="link-card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div class="card-content">
+                    <span class="card-title">LOCATION</span>
+                </div>
+                <div class="card-dots">
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                </div>
+            </a>
+
+            <!-- زر المنيو MENU -->
+            <a href="menu.pdf" target="_blank" rel="noopener" class="link-card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+                <div class="card-content">
+                    <span class="card-title">MENU</span>
+                </div>
+                <div class="card-dots">
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                </div>
+            </a>
+
+            <!-- زر منك لنا -->
+            <button type="button" class="link-card" onclick="openReviewsModal()">
+                <div class="card-icon">
+                    <i class="fa-regular fa-comment-dots"></i>
+                </div>
+                <div class="card-content">
+                    <span class="card-title">منك لنا</span>
+                    <span class="card-subtitle">
+                        <i class="fa-solid fa-star" style="color: #FABB05; font-size: 0.72rem;"></i>
+                        Google Reviews
+                    </span>
+                </div>
+                <div class="card-dots">
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                </div>
+            </button>
+
+        </div>
+    </main>
+
+    <!-- نافذة "منك لنا" مع 8 تعليقات -->
+    <div class="modal-backdrop" id="reviewsModal" onclick="closeModalOnBackdrop(event)">
+        <div class="reviews-modal">
+            <div class="modal-header">
+                <h2>منك لنا</h2>
+                <div class="g-badge">
+                    <i class="fa-solid fa-star" style="color: #777; font-size: 0.75rem;"></i>
+                    <span>Google Reviews</span>
+                </div>
+                <div class="rating-summary">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <span class="rating-score">4.6</span>
+                    <span class="reviews-count">Google Reviews</span>
+                </div>
+            </div>
+
+            <div class="reviews-list">
+                <!-- 1 -->
+                <div class="review-item">
+                    <div class="review-top">
+                        <div class="reviewer-info">
+                            <div class="avatar">س</div>
+                            <div class="reviewer-meta">
+                                <h4>سارة العتيبي</h4>
+                                <span>منذ شهرين</span>
+                            </div>
+                        </div>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="review-text">
+                        مكان رايق وتعامل يفتح النفس، احترام ولباقة وذوق. القهوة مضبوطة والحلا لذيذ جداً، مكان يستحق الزيارة والتقييم العالي وبإذن الله مو آخر مرة أجيه 🤎
+                    </p>
+                    <a href="https://www.google.com/maps/place/%D9%85%D9%83%D9%8A%D8%A7%D9%81+Mekyaf+I%E2%80%AD/@21.3036083,40.4306797,21z/data=!4m8!3m7!1s0x15e9892be8c8d101:0x7559a96b95a84b4c!8m2!3d21.303646!4d40.4304332!9m1!1b1!16s%2Fg%2F11nqm0kq9l?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" class="view-on-google">
+                        View on Google <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.7rem;"></i>
+                    </a>
+                </div>
+
+                <!-- 2 -->
+                <div class="review-item">
+                    <div class="review-top">
+                        <div class="reviewer-info">
+                            <div class="avatar" style="background: #4E342E;">م</div>
+                            <div class="reviewer-meta">
+                                <h4>محمد الحارثي</h4>
+                                <span>منذ 3 أشهر</span>
+                            </div>
+                        </div>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="review-text">
+                        مكان جميل ونظيف ومريح، الجلسات هادئة والخدمة سريعة جداً. من أفضل الأماكن في الطائف للقهوة والأطباق المتنوعة.
+                    </p>
+                    <a href="https://www.google.com/maps/place/%D9%85%D9%83%D9%8A%D8%A7%D9%81+Mekyaf+I%E2%80%AD/@21.3036083,40.4306797,21z/data=!4m8!3m7!1s0x15e9892be8c8d101:0x7559a96b95a84b4c!8m2!3d21.303646!4d40.4304332!9m1!1b1!16s%2Fg%2F11nqm0kq9l?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" class="view-on-google">
+                        View on Google <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.7rem;"></i>
+                    </a>
+                </div>
+
+                <!-- 3 -->
+                <div class="review-item">
+                    <div class="review-top">
+                        <div class="reviewer-info">
+                            <div class="avatar" style="background: #6D4C41;">ر</div>
+                            <div class="reviewer-meta">
+                                <h4>ريم المالكي</h4>
+                                <span>منذ شهر</span>
+                            </div>
+                        </div>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="review-text">
+                        تجربة ممتازة بكل المقاييس، اهتمام بأدق التفاصيل وجودة عالية في التقديم والطعم. أنصح بزيارته وبقوة.
+                    </p>
+                    <a href="https://www.google.com/maps/place/%D9%85%D9%83%D9%8A%D8%A7%D9%81+Mekyaf+I%E2%80%AD/@21.3036083,40.4306797,21z/data=!4m8!3m7!1s0x15e9892be8c8d101:0x7559a96b95a84b4c!8m2!3d21.303646!4d40.4304332!9m1!1b1!16s%2Fg%2F11nqm0kq9l?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" class="view-on-google">
+                        View on Google <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.7rem;"></i>
+                    </a>
+                </div>
+
+                <!-- 4 -->
+                <div class="review-item">
+                    <div class="review-top">
+                        <div class="reviewer-info">
+                            <div class="avatar" style="background: #3E2723;">ع</div>
+                            <div class="reviewer-meta">
+                                <h4>عبدالله السفياني</h4>
+                                <span>منذ أسبوعين</span>
+                            </div>
+                        </div>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="review-text">
+                        ما شاء الله تبارك الله، أجواء المكان ترد الروح والديكور يجمع بين الفخامة والبساطة، والباريستا فنانين في تحضير القهوة.
+                    </p>
+                    <a href="https://www.google.com/maps/place/%D9%85%D9%83%D9%8A%D8%A7%D9%81+Mekyaf+I%E2%80%AD/@21.3036083,40.4306797,21z/data=!4m8!3m7!1s0x15e9892be8c8d101:0x7559a96b95a84b4c!8m2!3d21.303646!4d40.4304332!9m1!1b1!16s%2Fg%2F11nqm0kq9l?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" class="view-on-google">
+                        View on Google <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.7rem;"></i>
+                    </a>
+                </div>
+
+                <!-- 5 -->
+                <div class="review-item">
+                    <div class="review-top">
+                        <div class="reviewer-info">
+                            <div class="avatar" style="background: #795548;">ن</div>
+                            <div class="reviewer-meta">
+                                <h4>نورة القرشي</h4>
+                                <span>منذ 4 أشهر</span>
+                            </div>
+                        </div>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="review-text">
+                        المكان شرح وواسع ومناسب جداً للعوائل والأصدقاء، المنيو متنوع وكل صنف ألذ من الثاني، الله يبارك لهم.
+                    </p>
+                    <a href="https://www.google.com/maps/place/%D9%85%D9%83%D9%8A%D8%A7%D9%81+Mekyaf+I%E2%80%AD/@21.3036083,40.4306797,21z/data=!4m8!3m7!1s0x15e9892be8c8d101:0x7559a96b95a84b4c!8m2!3d21.303646!4d40.4304332!9m1!1b1!16s%2Fg%2F11nqm0kq9l?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" class="view-on-google">
+                        View on Google <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.7rem;"></i>
+                    </a>
+                </div>
+
+                <!-- 6 -->
+                <div class="review-item">
+                    <div class="review-top">
+                        <div class="reviewer-info">
+                            <div class="avatar" style="background: #5D4037;">ف</div>
+                            <div class="reviewer-meta">
+                                <h4>فيصل الثبيتي</h4>
+                                <span>منذ شهر</span>
+                            </div>
+                        </div>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="review-text">
+                        استقبال راقي وابتسامة ترحيب من أول ما تدخل، القهوة المقطرة عندهم موزونة بالملي والحلى طازج يومياً.
+                    </p>
+                    <a href="https://www.google.com/maps/place/%D9%85%D9%83%D9%8A%D8%A7%D9%81+Mekyaf+I%E2%80%AD/@21.3036083,40.4306797,21z/data=!4m8!3m7!1s0x15e9892be8c8d101:0x7559a96b95a84b4c!8m2!3d21.303646!4d40.4304332!9m1!1b1!16s%2Fg%2F11nqm0kq9l?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" class="view-on-google">
+                        View on Google <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.7rem;"></i>
+                    </a>
+                </div>
+
+                <!-- 7 -->
+                <div class="review-item">
+                    <div class="review-top">
+                        <div class="reviewer-info">
+                            <div class="avatar" style="background: #8D6E63;">ل</div>
+                            <div class="reviewer-meta">
+                                <h4>لمى الشهري</h4>
+                                <span>منذ 3 أسابيع</span>
+                            </div>
+                        </div>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="review-text">
+                        من أجمل الكافيهات اللي زرتها مؤخراً، هدوء ونظافة وترتيب يفتح النفس، صار مكاني المفضل للروقان الصباحي.
+                    </p>
+                    <a href="https://www.google.com/maps/place/%D9%85%D9%83%D9%8A%D8%A7%D9%81+Mekyaf+I%E2%80%AD/@21.3036083,40.4306797,21z/data=!4m8!3m7!1s0x15e9892be8c8d101:0x7559a96b95a84b4c!8m2!3d21.303646!4d40.4304332!9m1!1b1!16s%2Fg%2F11nqm0kq9l?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" class="view-on-google">
+                        View on Google <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.7rem;"></i>
+                    </a>
+                </div>
+
+                <!-- 8 -->
+                <div class="review-item">
+                    <div class="review-top">
+                        <div class="reviewer-info">
+                            <div class="avatar" style="background: #8C3B2B;">خ</div>
+                            <div class="reviewer-meta">
+                                <h4>خالد الجعيد</h4>
+                                <span>منذ 5 أيام</span>
+                            </div>
+                        </div>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="review-text">
+                        اسم على مسمى "مكياف"، تعدل المزاج من أول رشفة. أسعارهم جداً مناسبة مقارنة بالجودة العالية والمكان الفخم.
+                    </p>
+                    <a href="https://www.google.com/maps/place/%D9%85%D9%83%D9%8A%D8%A7%D9%81+Mekyaf+I%E2%80%AD/@21.3036083,40.4306797,21z/data=!4m8!3m7!1s0x15e9892be8c8d101:0x7559a96b95a84b4c!8m2!3d21.303646!4d40.4304332!9m1!1b1!16s%2Fg%2F11nqm0kq9l?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" class="view-on-google">
+                        View on Google <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.7rem;"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- الأزرار السفلية الثابتة في النافذة -->
+            <div class="modal-floating-footer">
+                <a href="https://www.google.com/maps/place/%D9%85%D9%83%D9%8A%D8%A7%D9%81+Mekyaf+I%E2%80%AD/@21.3036083,40.4306797,21z/data=!4m8!3m7!1s0x15e9892be8c8d101:0x7559a96b95a84b4c!8m2!3d21.303646!4d40.4304332!9m1!1b1!16s%2Fg%2F11nqm0kq9l?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" class="btn-all-reviews">
+                    View all reviews
+                </a>
+                <div class="footer-circle-btns">
+                    <button type="button" class="circle-action-btn" onclick="sharePage()" aria-label="Share">
+                        <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                    </button>
+                    <button type="button" class="circle-action-btn" onclick="closeReviewsModal()" aria-label="Close">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">تم نسخ الرابط بنجاح</div>
+
+    <script>
+        const modal = document.getElementById('reviewsModal');
+
+        function openReviewsModal() {
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeReviewsModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function closeModalOnBackdrop(event) {
+            if (event.target === modal) {
+                closeReviewsModal();
+            }
+        }
+
+        function sharePage() {
+            const url = window.location.href;
+            if (navigator.share) {
+                navigator.share({
+                    title: 'مِكْيَاف | MEKYAF',
+                    url: url
+                }).catch(() => {});
+            } else {
+                navigator.clipboard.writeText(url);
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2500);
+            }
+        }
+    </script>
+</body>
+</html>
